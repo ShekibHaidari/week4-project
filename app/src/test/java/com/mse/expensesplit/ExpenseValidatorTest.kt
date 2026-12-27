@@ -32,4 +32,18 @@ class ExpenseValidatorTest {
         )
         assertNotNull(errors.participants)
     }
+
+    @Test
+    fun validate_emptyOrWhitespaceTitle_returnsTitleError() {
+        listOf("", "   ", "\t\n").forEach { title ->
+            val errors = ExpenseValidator.validate(
+                title = title,
+                amountText = "90000",
+                payerId = sara.id,
+                participantIds = listOf(sara.id),
+                members = members
+            )
+            assertNotNull("Expected title error for '$title'", errors.title)
+        }
+    }
 }
