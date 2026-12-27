@@ -30,6 +30,7 @@ object GroupStore {
     fun groupById(id: String): Group? = groups.firstOrNull { it.id == id }
 
     fun createGroup(name: String): Group {
+        require(name.isNotBlank()) { "Group name must not be empty" }
         val group = Group(id = java.util.UUID.randomUUID().toString(), name = name, members = emptyList(), expenses = emptyList())
         groups.add(group)
         return group
