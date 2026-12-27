@@ -37,6 +37,10 @@ object GroupStore {
     }
 
     fun addMember(groupId: String, name: String): Member {
+        val group = groupById(groupId)
+        require(group == null || group.members.none { it.name.equals(name, ignoreCase = true) }) {
+            "Member name already exists in this group"
+        }
         val member = Member(name = name)
         updateGroup(groupId) { it.copy(members = it.members + member) }
         return member
